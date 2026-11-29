@@ -79,7 +79,6 @@
     </circle>
   </g>
 
-  <!-- Pixar-style shining coins -->
   <g>
     <circle cx="420" cy="340" r="8" fill="url(#coinGlow)" filter="url(#coinGlowFilter)">
       <animateTransform type="translate" values="420,340;440,320;420,300;400,320;420,340" dur="2s" repeatCount="indefinite" />
@@ -104,14 +103,13 @@
     </circle>
   </g>
 
-  <!-- Floating coin collection trail effect -->
-  <g stroke="#ffc93c" stroke-width="2" stroke-linecap="round" opacity="0.6">
-    <path d="M640 320 Q650 300 660 320" stroke-opacity="0.8">
-      <animate attributeName="opacity" values="0;0.8;0" dur="1.5s" repeatCount="indefinite" />
-    </path>
-    <path d="M640 340 Q630 360 620 340" stroke-opacity="0.7">
-      <animate attributeName="opacity" values="0;0.7;0" dur="1.3s" repeatCount="indefinite" />
-    </path>
+  <g>
+    <circle cx="380" cy="310" r="8" fill="#fff" opacity="0.9">
+      <animate attributeName="r" values="8;10;8" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="840" cy="310" r="8" fill="#fff" opacity="0.9">
+      <animate attributeName="r" values="8;10;8" dur="2.1s" repeatCount="indefinite" />
+    </circle>
   </g>
 
   <g opacity="0.8">
@@ -121,12 +119,5 @@
     <ellipse cx="700" cy="380" rx="70" ry="28" fill="#ffffff" />
     <ellipse cx="800" cy="320" rx="60" ry="25" fill="#ffffff" />
     <ellipse cx="880" cy="340" rx="80" ry="30" fill="#ffffff" />
-  </g>
-
-  <circle cx="380" cy="310" r="8" fill="#fff" opacity="0.9">
-    <animate attributeName="r" values="8;10;8" dur="1.8s" repeatCount="indefinite" />
-  </circle>
-  <circle cx="840" cy="310" r="8" fill="#fff" opacity="0.9">
-    <animate attributeName="r" values="8;10;8" dur="2.1s" repeatCount="indefinite" />
   </g>
 </svg>
