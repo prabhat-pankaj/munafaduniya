@@ -222,8 +222,14 @@
 
         if (!response.ok) throw new Error("Request failed");
 
-        const result = await response.json();
-        if (result && (result.success === "true" || result.success === true)) {
+        let result;
+        const text = await response.text();
+        try {
+          result = JSON.parse(text);
+        } catch {
+          result = {};
+        }
+        if (result.success === "true" || result.success === true) {
           showSuccess();
           return;
         }

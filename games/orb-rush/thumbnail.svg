@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="A glowing purple orb racing along a neon track through a starry cosmos">
+  <defs>
+    <linearGradient id="skyOrb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1b4d" />
+      <stop offset="0.4" stop-color="#4b3b8a" />
+      <stop offset="0.7" stop-color="#6e4fd1" />
+      <stop offset="1" stop-color="#ffb45c" />
+    </linearGradient>
+    <radialGradient id="orbGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a864ff" />
+      <stop offset="0.5" stop-color="#8a42ff" />
+      <stop offset="1" stop-color="#6a2bf5" />
+    </radialGradient>
+    <radialGradient id="orbCore" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff5e6" />
+      <stop offset="1" stop-color="#ffecd1" />
+    </radialGradient>
+    <linearGradient id="trackGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4dd0ff" />
+      <stop offset="0.5" stop-color="#00c2ff" />
+      <stop offset="1" stop-color="#008fff" />
+    </linearGradient>
+    <linearGradient id="trackGloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <filter id="glowOrb" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="sparkle" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 255 0" result="light"/>
+      <feMerge>
+        <feMergeNode in="light"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="800" fill="url(#skyOrb)" />
+
+  <g filter="url(#glowOrb)">
+    <circle cx="640" cy="400" r="85" fill="url(#orbGlow)">
+      <animateTransform type="scale" values="1;1.03;1" dur="3s" repeatCount="indefinite" />
+      <animate attributeName="cx" values="640;680;640;600;640" dur="5s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="400;380;400;420;400" dur="5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="640" cy="400" r="42" fill="url(#orbCore)" />
+  </g>
+
+  <path d="M280 650 Q400 750 640 620 Q880 750 1000 650" stroke="#00c2ff" stroke-width="48" stroke-linecap="round" opacity="0.4" />
+  <path d="M260 630 Q380 730 640 600 Q880 730 980 630" stroke="url(#trackGlow)" stroke-width="28" stroke-linecap="round" opacity="0.7" filter="url(#soft)" />
+  <rect x="250" y="610" width="740" height="30" rx="20" fill="url(#trackGloss)" opacity="0.9" />
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+  </defs>
+
+  <g>
+    <circle cx="520" cy="560" r="14" fill="#ff6b6b" filter="url(#sparkle)">
+      <animate attributeName="r" values="14;16;14" dur="1.5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="600" cy="540" r="10" fill="#ffd166" filter="url(#sparkle)">
+      <animate attributeName="r" values="10;12;10" dur="2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="680" cy="580" r="12" fill="#06ffaa" filter="url(#sparkle)">
+      <animate attributeName="r" values="12;14;12" dur="2.5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="760" cy="550" r="14" fill="#ff6b6b" filter="url(#sparkle)">
+      <animate attributeName="r" values="14;16;14" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <g stroke="#ffecd1" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M400 470 q20 -20 40 0 q20 -20 40 0" opacity="0.6">
+      <animate attributeName="opacity" values="0.6;0.9;0.6" dur="2s" repeatCount="indefinite" />
+    </path>
+    <path d="M800 470 q20 -20 40 0 q20 -20 40 0" opacity="0.6">
+      <animate attributeName="opacity" values="0.6;0.9;0.6" dur="2.2s" repeatCount="indefinite" />
+    </path>
+  </g>
+
+  <g opacity="0.8">
+    <ellipse cx="320" cy="340" rx="80" ry="30" fill="#ffffff" />
+    <ellipse cx="400" cy="320" rx="60" ry="25" fill="#ffffff" />
+    <ellipse cx="500" cy="380" rx="70" ry="28" fill="#ffffff" />
+    <ellipse cx="700" cy="380" rx="70" ry="28" fill="#ffffff" />
+    <ellipse cx="800" cy="320" rx="60" ry="25" fill="#ffffff" />
+    <ellipse cx="880" cy="340" rx="80" ry="30" fill="#ffffff" />
+  </g>
+
+  <circle cx="380" cy="310" r="8" fill="#fff" opacity="0.9">
+    <animate attributeName="r" values="8;10;8" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="840" cy="310" r="8" fill="#fff" opacity="0.9">
+    <animate attributeName="r" values="8;10;8" dur="2.1s" repeatCount="indefinite" />
+  </circle>
+</svg>
