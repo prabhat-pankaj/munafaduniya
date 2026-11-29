@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Tic Tac Toe game board">
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#636e72" />
+    <stop offset="1" stop-color="#2d3436" />
+  </linearGradient>
+  <rect x="0" y="0" width="1280" height="800" fill="url(#bgGrad)"/>
+  <rect x="240" y="240" width="800" height="800" fill="#34495e" rx="20"/>
+  <line x1="640" y1="240" x2="640" y2="1040" stroke="#fff" stroke-width="4"/>
+  <line x1="240" y1="640" x2="1040" y2="640" stroke="#fff" stroke-width="4"/>
+  <circle cx="440" cy="440" r="50" fill="#3498db"/>
+  <circle cx="440" cy="640" r="50" fill="#e74c3c"/>
+  <circle cx="640" cy="640" r="50" fill="#f39c12"/>
+</svg>

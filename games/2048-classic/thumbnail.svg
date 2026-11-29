@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="2048 Classic game tile grid">
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#bbada0" />
+    <stop offset="1" stop-color="#cdc9b1" />
+  </linearGradient>
+  <rect x="0" y="0" width="1280" height="800" fill="url(#bgGrad)"/>
+  <rect x="160" y="320" width="80" height="80" rx="8" fill="#eee4da"/>
+  <rect x="260" y="320" width="80" height="80" rx="8" fill="#eee4da"/>
+  <rect x="360" y="320" width="80" height="80" rx="8" fill="#f3b27a"/>
+  <rect x="460" y="320" width="80" height="80" rx="8" fill="#f3b27a"/>
+  <text x="200" y="375" font-size="40" text-anchor="middle" fill="#776e65" font-weight="800">2048</text>
+</svg>

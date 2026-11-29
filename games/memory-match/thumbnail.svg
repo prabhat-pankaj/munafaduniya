@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Memory Match game with card pairs">
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#636e72" />
+    <stop offset="1" stop-color="#2d3436" />
+  </linearGradient>
+  <rect x="0" y="0" width="1280" height="800" fill="url(#bgGrad)"/>
+  <rect x="160" y="240" width="160" height="240" rx="20" fill="#e17055" stroke="#fff" stroke-width="4"/>
+  <rect x="360" y="240" width="160" height="240" rx="20" fill="#0984e3" stroke="#fff" stroke-width="4"/>
+  <rect x="560" y="240" width="160" height="240" rx="20" fill="#6c5ce7" stroke="#fff" stroke-width="4"/>
+  <rect x="760" y="240" width="160" height="240" rx="20" fill="#00b894" stroke="#fff" stroke-width="4"/>
+  <rect x="960" y="240" width="160" height="240" rx="20" fill="#fd79a8" stroke="#fff" stroke-width="4"/>
+</svg>
