@@ -1,32 +1,454 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Munafa Duniya — Free Browser Games &amp; Tiny Adventures</title>
     <meta
       name="description"
-      content="Design Atlas — an interactive field guide to system design, algorithms, modern iOS and design patterns."
+      content="Play free browser games at Munafa Duniya. Roll through candy clouds, stack sky-high towers, doodle, dash and fly — no downloads, just instant fun."
     />
-    <meta name="theme-color" content="#f4ebe0" />
-    <title>Design Atlas · interactive engineering</title>
-    <script>
-      try {
-        const saved = localStorage.getItem('system-design-atlas.theme')
-        document.documentElement.dataset.theme =
-          saved === 'light' || saved === 'dark'
-            ? saved
-            : window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light'
-      } catch {
-        document.documentElement.dataset.theme = 'light'
+    <meta name="theme-color" content="#ff8a3d" />
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="apple-touch-icon" href="logo.png" />
+    <link rel="canonical" href="https://www.munafaduniya.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Munafa Duniya" />
+    <meta property="og:title" content="Munafa Duniya — Free Browser Games &amp; Tiny Adventures" />
+    <meta
+      property="og:description"
+      content="A pocket arcade of playful browser games. Roll, dash, stack, doodle and fly — free to play, no downloads."
+    />
+    <meta property="og:url" content="https://www.munafaduniya.com/" />
+    <meta property="og:image" content="https://www.munafaduniya.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Munafa Duniya — Free Browser Games" />
+    <meta name="twitter:description" content="Six playful browser games. No downloads. Instant fun." />
+    <meta name="twitter:image" content="https://www.munafaduniya.com/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Munafa Duniya",
+        "url": "https://www.munafaduniya.com/",
+        "description": "A pocket arcade of free, playful browser games.",
+        "inLanguage": "en"
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-sb_2Ztxy.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DUFWB-XP.css">
   </head>
   <body>
-    <div id="root"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Munafa Duniya home">
+          <span class="brand-mark">
+            <img src="logo.png" alt="" width="64" height="64" />
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">munafa duniya</span>
+            <span class="brand-sub">games arcade</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+          <span class="nav-toggle-box" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="sr-only">Open menu</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+          <a class="nav-link is-active" href="index.html" aria-current="page">Home</a>
+          <a class="nav-link" href="#games">Games</a>
+          <a class="nav-link" href="contact.html">Contact us</a>
+          <a class="nav-play" href="#games">
+            <span>Play now</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-sky" aria-hidden="true">
+          <span class="hero-cloud hero-cloud--one"></span>
+          <span class="hero-cloud hero-cloud--two"></span>
+          <span class="hero-cloud hero-cloud--three"></span>
+          <span class="hero-spark hero-spark--one">✦</span>
+          <span class="hero-spark hero-spark--two">✦</span>
+          <span class="hero-spark hero-spark--three">✦</span>
+        </div>
+
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-spark">✦</span> Free browser games</p>
+            <h1>Big fun in a <span class="grad-text">tiny universe</span>.</h1>
+            <p class="hero-lede">
+              A pocket arcade of bouncy blobs, candy roads and starry skies. Pick a game, press play and let the real
+              world wait a minute.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#games">
+                Explore the arcade
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </a>
+              <a class="btn btn-ghost" href="contact.html">Say hello</a>
+            </div>
+            <ul class="hero-perks">
+              <li>
+                <span class="perk-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 12h4M9 10v4" />
+                    <circle cx="16" cy="11" r="1" />
+                    <circle cx="18" cy="14" r="1" />
+                    <rect x="3" y="6.5" width="18" height="11" rx="4.5" />
+                  </svg>
+                </span>
+                6 playful games
+              </li>
+              <li>
+                <span class="perk-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 2 4.5 13.5H11l-1 8.5L19 10h-6.5L13 2Z" />
+                  </svg>
+                </span>
+                Instant play
+              </li>
+              <li>
+                <span class="perk-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20s-7-4.2-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.8 12 20 12 20Z" />
+                  </svg>
+                </span>
+                Free forever
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-stage" aria-hidden="true">
+            <span class="stage-aura"></span>
+            <span class="stage-ring"></span>
+            <div class="stage-card stage-card--back">
+              <img src="games/orb-rush/thumbnail.jpg" alt="" width="1280" height="800" />
+            </div>
+            <div class="stage-card stage-card--mid">
+              <img src="games/blob-dash/thumbnail.jpg" alt="" width="1280" height="800" />
+            </div>
+            <div class="stage-card stage-card--front">
+              <img src="games/laddoo-roll/thumbnail.jpg" alt="" width="1376" height="768" />
+              <span class="stage-chip">
+                <span>Play Laddoo Roll</span>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                </svg>
+              </span>
+            </div>
+            <div class="stage-logo">
+              <img src="logo.png" alt="" width="64" height="64" />
+            </div>
+            <span class="stage-orb stage-orb--one"></span>
+            <span class="stage-orb stage-orb--two"></span>
+            <span class="stage-orb stage-orb--three"></span>
+            <span class="stage-spark stage-spark--one">✦</span>
+            <span class="stage-spark stage-spark--two">✦</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>Roll</span><i>✦</i><span>Dash</span><i>✦</i><span>Stack</span><i>✦</i><span>Doodle</span><i>✦</i><span>Fly</span><i>✦</i><span>Collect</span><i>✦</i>
+          </div>
+          <div class="marquee-group">
+            <span>Roll</span><i>✦</i><span>Dash</span><i>✦</i><span>Stack</span><i>✦</i><span>Doodle</span><i>✦</i><span>Fly</span><i>✦</i><span>Collect</span><i>✦</i>
+          </div>
+        </div>
+      </div>
+
+      <section class="games" id="games">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow eyebrow--plain">The arcade</p>
+            <h2>Pick your <span class="grad-text">adventure</span></h2>
+            <p class="section-lede">
+              Six handcrafted worlds, each one a tiny holiday. Tap a card and jump straight in — nothing to install,
+              nothing to wait for.
+            </p>
+          </div>
+
+          <div class="filter-row reveal" role="group" aria-label="Filter games">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All games</button>
+            <button class="filter-chip" type="button" data-filter="3d" aria-pressed="false">3D worlds</button>
+            <button class="filter-chip" type="button" data-filter="runner" aria-pressed="false">Runners</button>
+            <button class="filter-chip" type="button" data-filter="arcade" aria-pressed="false">Arcade</button>
+            <button class="filter-chip" type="button" data-filter="creative" aria-pressed="false">Creative</button>
+          </div>
+
+          <div class="games-grid" data-games-grid>
+            <article class="game-card" data-tags="3d runner" style="--accent: #ff8a3d">
+              <div class="game-media">
+                <img
+                  src="games/laddoo-roll/thumbnail.jpg"
+                  alt="A smiling golden laddoo rolling along a bright candy racetrack in the clouds"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                />
+                <span class="game-genre">3D runner</span>
+                <span class="game-shine"></span>
+                <span class="game-play">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                  </svg>
+                </span>
+              </div>
+              <div class="game-body">
+                <div class="game-heading">
+                  <h3>Laddoo Roll</h3>
+                  <span class="game-tag">Fan favourite</span>
+                </div>
+                <p>Roll a cheerful laddoo through candy clouds, rainbow ramps and crunchy sprinkle storms.</p>
+                <span class="game-cta">
+                  Play now
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </span>
+              </div>
+              <a class="game-hit" href="games/laddoo-roll/index.html" aria-label="Play Laddoo Roll"></a>
+            </article>
+
+            <article class="game-card" data-tags="3d arcade" style="--accent: #7b5cff">
+              <div class="game-media">
+                <img
+                  src="games/orb-rush/thumbnail.jpg"
+                  alt="A glowing purple orb rolling along a floating wooden track under a violet sky"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                />
+                <span class="game-genre">3D adventure</span>
+                <span class="game-shine"></span>
+                <span class="game-play">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                  </svg>
+                </span>
+              </div>
+              <div class="game-body">
+                <div class="game-heading">
+                  <h3>Orb Rush</h3>
+                </div>
+                <p>Guide a glowing orb over floating tracks, dodge wild obstacles and chase every coin.</p>
+                <span class="game-cta">
+                  Play now
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </span>
+              </div>
+              <a class="game-hit" href="games/orb-rush/index.html" aria-label="Play Orb Rush"></a>
+            </article>
+
+            <article class="game-card" data-tags="runner arcade" style="--accent: #2fc9a5">
+              <div class="game-media">
+                <img
+                  src="games/blob-dash/thumbnail.jpg"
+                  alt="A smiling green blob on a candy road with gumdrop mountains and a sunset sky"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                />
+                <span class="game-genre">Candy runner</span>
+                <span class="game-shine"></span>
+                <span class="game-play">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                  </svg>
+                </span>
+              </div>
+              <div class="game-body">
+                <div class="game-heading">
+                  <h3>Blob Dash</h3>
+                </div>
+                <p>Steer a bouncy blob down a cosy candy road. Hop the gaps, dodge gummy cones and collect sprinkles.</p>
+                <span class="game-cta">
+                  Play now
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </span>
+              </div>
+              <a class="game-hit" href="games/blob-dash/index.html" aria-label="Play Blob Dash"></a>
+            </article>
+
+            <article class="game-card" data-tags="creative" style="--accent: #ff5f8e">
+              <div class="game-media">
+                <img
+                  src="games/doodle-push/thumbnail.jpg"
+                  alt="A cosy art table with crayons, paint pots and colourful star stickers"
+                  width="744"
+                  height="415"
+                  loading="lazy"
+                />
+                <span class="game-genre">Creative</span>
+                <span class="game-shine"></span>
+                <span class="game-play">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                  </svg>
+                </span>
+              </div>
+              <div class="game-body">
+                <div class="game-heading">
+                  <h3>DoodlePop Studio</h3>
+                </div>
+                <p>A pocket art studio for young doodlers. Colour, draw and collect animated stickers.</p>
+                <span class="game-cta">
+                  Play now
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </span>
+              </div>
+              <a class="game-hit" href="games/Doodle-Pop/index.html" aria-label="Play DoodlePop Studio"></a>
+            </article>
+
+            <article class="game-card" data-tags="arcade 3d" style="--accent: #35b8f2">
+              <div class="game-media">
+                <img
+                  src="games/stack-tower/thumbnail.svg"
+                  alt="A colourful tower of glossy blocks stacked high into a sunny sky"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                />
+                <span class="game-genre">Stacking arcade</span>
+                <span class="game-shine"></span>
+                <span class="game-play">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                  </svg>
+                </span>
+              </div>
+              <div class="game-body">
+                <div class="game-heading">
+                  <h3>Sky Stack Rush</h3>
+                  <span class="game-tag">New</span>
+                </div>
+                <p>Stack glossy blocks into a sky-high tower. One perfect drop at a time.</p>
+                <span class="game-cta">
+                  Play now
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </span>
+              </div>
+              <a class="game-hit" href="games/stack-tower/index.html" aria-label="Play Sky Stack Rush"></a>
+            </article>
+
+            <article class="game-card" data-tags="arcade" style="--accent: #a855f7">
+              <div class="game-media">
+                <img
+                  src="games/stardust-tail/thumbnail.jpg"
+                  alt="A glowing purple loop of stardust drifting through a starry night sky"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                />
+                <span class="game-genre">Cosmic arcade</span>
+                <span class="game-shine"></span>
+                <span class="game-play">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                  </svg>
+                </span>
+              </div>
+              <div class="game-body">
+                <div class="game-heading">
+                  <h3>Stardust Tail</h3>
+                </div>
+                <p>Glide through a velvet cosmos, gather stardust and grow a tail that lights up the sky.</p>
+                <span class="game-cta">
+                  Play now
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </span>
+              </div>
+              <a class="game-hit" href="games/stardust-tail/index.html" aria-label="Play Stardust Tail"></a>
+            </article>
+          </div>
+
+          <p class="filter-empty" data-filter-empty hidden>No games in this world yet — try another filter.</p>
+        </div>
+      </section>
+
+      <section class="contact-cta">
+        <div class="container">
+          <div class="cta-card reveal">
+            <span class="cta-kicker"><span class="eyebrow-spark">✦</span> Say hello</span>
+            <h2>Got a game idea? A bug? A ridiculously high score?</h2>
+            <p>We read every message ourselves and reply within a day or two. Tell us what's on your mind.</p>
+            <a class="btn btn-light" href="contact.html">
+              Contact us
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-mark">
+            <img src="logo.png" alt="" width="64" height="64" loading="lazy" />
+          </span>
+          <div>
+            <p class="footer-name">munafa duniya</p>
+            <p class="footer-note">Small games, big smiles.</p>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="index.html#games">Games</a>
+          <a href="contact.html">Contact us</a>
+          <a href="mailto:munafaduniya@gmail.com">Email</a>
+        </nav>
+        <p class="footer-copy">© <span data-year>2026</span> Munafa Duniya. Made for play.</p>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
   </body>
 </html>
