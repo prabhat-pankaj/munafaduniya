@@ -750,15 +750,15 @@ kbd {
 .coin-fly {
   position: absolute;
   pointer-events: none;
-  font-size: 20px;
+  font-size: 36px;
   font-weight: 900;
   color: #ffc93c;
-  text-shadow: 0 0 12px rgba(255, 201, 60, 0.8), 0 0 24px rgba(255, 201, 60, 0.5);
-  transform: translate(0, 0) scale(1);
+  text-shadow: 0 0 24px rgba(255, 201, 60, 0.95), 0 0 48px rgba(255, 201, 60, 0.7);
+  transform: translate(0, 0) scale(1.3);
   opacity: 1;
   z-index: 50;
   will-change: transform, opacity;
-  filter: drop-shadow(0 0 4px rgba(255, 201, 60, 0.6));
+  filter: drop-shadow(0 0 12px rgba(255, 201, 60, 0.85));
 }
 
 .hud-progress {

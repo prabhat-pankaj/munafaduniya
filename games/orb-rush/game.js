@@ -28338,20 +28338,22 @@ void main() {
       const startY = canvasRect.top + from.y;
       const endX = to.x;
       const endY = to.y;
-      const startTime = performance.now();
-      const duration = 600;
+      let startTime = performance.now();
+      const duration = 1500;
       const dx = endX - startX;
       const dy = endY - startY;
       const animate = (now) => {
-        const elapsed = now - startTime;
+        let elapsed = now - startTime;
         const t = Math.min(elapsed / duration, 1);
         const easeOut = 1 - Math.pow(1 - t, 3);
         const x = startX + dx * easeOut;
         const y = startY + dy * easeOut;
-        const scale = 1 - t * 0.5;
-        const opacity = 1 - t;
+        const scale = 1.3 - t * 0.2;
+        const opacity = 1 - t * 0.7;
+        const size = 36 + t * 12;
         coinEl.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
         coinEl.style.opacity = opacity;
+        coinEl.style.fontSize = `${size}px`;
         if (t < 1) {
           requestAnimationFrame(animate);
         } else {
@@ -30047,6 +30049,7 @@ void main() {
           x: (screenPos.x + 1) / 2 * window.innerWidth,
           y: (-screenPos.y + 1) / 2 * window.innerHeight
         };
+        this.audio.sfx("coin", { combo: this.sessionCombo });
         this.fx.startCoinFlyAnimation(from, to, item.val, () => {
         });
       }
