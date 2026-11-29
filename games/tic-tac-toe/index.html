@@ -33,7 +33,6 @@
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    touch-action: none;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
@@ -623,8 +622,7 @@ function buildBoard() {
     const cell = document.createElement('div');
     cell.className = 'cell';
     cell.dataset.index = i;
-    cell.addEventListener('click', () => handleCellClick(i));
-    cell.addEventListener('touchend', (e) => { e.preventDefault(); handleCellClick(i); });
+    cell.addEventListener('pointerdown', (e) => { e.preventDefault(); handleCellClick(i); });
 
     const markX = document.createElement('div');
     markX.className = 'mark mark-x';
@@ -937,7 +935,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Prevent double-tap zoom on mobile
-document.addEventListener('touchend', (e) => {
+document.addEventListener('pointerdown', (e) => {
   if (e.target.closest('.cell') || e.target.closest('.btn')) {
     e.preventDefault();
   }
