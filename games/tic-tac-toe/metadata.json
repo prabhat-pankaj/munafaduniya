@@ -1,0 +1,22 @@
+{
+  "name": "Tic Tac Toe",
+  "slug": "tic-tac-toe",
+  "category": "Board & Card",
+  "description": "Classic Tic Tac Toe with a gorgeous modern UI. Play against an unbeatable AI (minimax) or challenge a friend in 2-player mode. Features three AI difficulty levels, glowing X/O marks, win-line animations, particle celebrations, and persistent score tracking.",
+  "controls": {
+    "mouse_touch": "Tap or click a cell to place your mark",
+    "keyboard": "Press 1-9 (numpad layout) to place marks, R to restart, Esc for menu"
+  },
+  "features": [
+    "Single player vs AI with Easy / Medium / Hard difficulty",
+    "2-player local multiplayer",
+    "Minimax algorithm (unbeatable on Hard)",
+    "Glowing animated X and O marks",
+    "Win-line animation",
+    "Particle celebration effects",
+    "Score tracking with localStorage",
+    "Synthesized sound effects (Web Audio API)",
+    "Mobile-responsive with touch support"
+  ],
+  "thumbnail": "thumbnail.png"
+}

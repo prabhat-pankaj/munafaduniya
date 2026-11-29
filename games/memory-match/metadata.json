@@ -1,0 +1,11 @@
+{
+  "name": "Memory Match",
+  "slug": "memory-match",
+  "category": "Board & Card",
+  "description": "A classic card-matching memory game with beautiful 3D flip animations. Find all matching emoji pairs across three difficulty levels. Features smooth card animations, move counter, timer, star ratings, and confetti celebrations!",
+  "controls": {
+    "mouse_touch": "Click or tap cards to flip them",
+    "escape": "Return to menu"
+  },
+  "thumbnail": "thumbnail.png"
+}

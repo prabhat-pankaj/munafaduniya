@@ -1,0 +1,12 @@
+{
+  "name": "Minesweeper",
+  "slug": "minesweeper",
+  "category": "Puzzle",
+  "description": "Classic Minesweeper puzzle game with three difficulty levels. Reveal all safe cells without hitting a mine. Left click to reveal, right click or long press to flag.",
+  "controls": {
+    "mouse": "Left click to reveal cell, right click to place/remove flag",
+    "touch": "Tap to reveal cell, long press to flag, or use toggle button to switch modes",
+    "keyboard": "N for new game"
+  },
+  "thumbnail": "thumbnail.png"
+}

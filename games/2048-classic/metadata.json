@@ -1,0 +1,12 @@
+{
+  "name": "2048 Classic",
+  "slug": "2048-classic",
+  "category": "Puzzle",
+  "description": "The classic 2048 sliding tile puzzle. Swipe or use arrow keys to combine matching tiles and reach 2048! Features smooth animations, undo, score tracking, and a warm gradient color scheme.",
+  "controls": {
+    "desktop": "Arrow keys to slide tiles",
+    "mobile": "Swipe in any direction to slide tiles",
+    "buttons": "New Game to restart, Undo to revert last move"
+  },
+  "thumbnail": "thumbnail.png"
+}

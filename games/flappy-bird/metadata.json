@@ -1,0 +1,26 @@
+{
+  "name": "Flappy Bird",
+  "slug": "flappy-bird",
+  "category": "Arcade / Casual",
+  "description": "Classic Flappy Bird game with cute bird character, procedurally generated pipes, day/night cycle, parallax scrolling backgrounds, medal system, and smooth 60fps gameplay. Tap, click, or press spacebar to flap!",
+  "controls": {
+    "keyboard": "Space / ArrowUp / Enter to flap",
+    "mouse": "Click to flap",
+    "touch": "Tap to flap"
+  },
+  "features": [
+    "Flapping wing animation",
+    "Procedurally generated pipes with varying gaps",
+    "Day/night cycle every 10 points",
+    "Parallax scrolling background (clouds, hills, ground)",
+    "Gravity physics",
+    "Medal system (Bronze 10+, Silver 25+, Gold 50+, Platinum 100+)",
+    "High score tracking with localStorage",
+    "Death animation with tumble and fall",
+    "Particle effects",
+    "Screen shake and flash on death",
+    "Synthesized sound effects via Web Audio API",
+    "Mobile responsive with touch controls"
+  ],
+  "thumbnail": "thumbnail.png"
+}

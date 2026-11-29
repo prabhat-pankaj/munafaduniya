@@ -1,0 +1,28 @@
+{
+  "name": "Pong Classic",
+  "slug": "pong-classic",
+  "category": "Arcade / Casual",
+  "description": "Classic Pong with a retro neon aesthetic. Play solo against an AI opponent that scales in difficulty, or challenge a friend in local 2-player mode. Features glowing paddles, ball trails, screen shake, particle effects, and synthesized sound effects. First to 11 points wins!",
+  "controls": {
+    "keyboard": {
+      "player1": "W / S keys to move left paddle",
+      "player2": "Arrow Up / Down keys to move right paddle"
+    },
+    "touch": "Drag paddle up/down on each side of the screen",
+    "mouse": "Click and drag paddle on each side of the screen"
+  },
+  "features": [
+    "1 Player (vs AI) and 2 Player (local) modes",
+    "AI difficulty scales with score",
+    "Ball speed increases each rally",
+    "Neon glow visual style",
+    "Ball trail effect",
+    "Screen shake on paddle hits",
+    "Particle effects",
+    "Web Audio API sound effects",
+    "High score tracking via localStorage",
+    "Responsive canvas",
+    "Mobile touch support"
+  ],
+  "thumbnail": "thumbnail.png"
+}

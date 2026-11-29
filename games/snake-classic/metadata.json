@@ -1,0 +1,20 @@
+{
+  "name": "Snake Classic",
+  "slug": "snake-classic",
+  "category": "Arcade / Casual",
+  "description": "Classic snake gameplay with a neon retro aesthetic. Guide the glowing snake to eat food, grow longer, and chase your high score. Features smooth grid-based movement, three food types with different point values (apple=10, cherry=20, golden apple=50), increasing speed as you grow, particle effects, and synthesized sound effects. Supports keyboard (Arrow Keys / WASD), swipe controls on mobile, and pause functionality.",
+  "controls": {
+    "desktop": {
+      "move_up": "Arrow Up / W",
+      "move_down": "Arrow Down / S",
+      "move_left": "Arrow Left / A",
+      "move_right": "Arrow Right / D",
+      "pause": "Space / Escape"
+    },
+    "mobile": {
+      "move": "Swipe in direction",
+      "pause": "Tap pause button"
+    }
+  },
+  "thumbnail": "thumbnail.png"
+}

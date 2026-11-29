@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Memory Match</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root {
+  --bg1: #0f0c29; --bg2: #302b63; --bg3: #24243e;
+  --card-bg: #1a1a3e; --card-face: #2d2d6b;
+  --accent1: #ff6b9d; --accent2: #c44dff; --accent3: #6e44ff;
+  --gold: #ffd700; --text: #e8e8ff; --text-dim: #8888bb;
+}
+html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3)); color: var(--text); }
+#app { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+
+/* ---- Title Screen ---- */
+#title-screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3)); transition: opacity 0.5s; }
+#title-screen.hidden { opacity: 0; pointer-events: none; }
+.title-logo { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 900; background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: none; margin-bottom: 0.2em; letter-spacing: -1px; animation: titlePulse 3s ease-in-out infinite; }
+@keyframes titlePulse { 0%,100%{ filter: brightness(1); } 50%{ filter: brightness(1.3); } }
+.title-sub { font-size: clamp(0.9rem, 3vw, 1.2rem); color: var(--text-dim); margin-bottom: 2em; }
+.diff-buttons { display: flex; flex-direction: column; gap: 14px; width: min(80%, 320px); }
+.diff-btn { padding: 16px 24px; border: none; border-radius: 14px; font-size: 1.1rem; font-weight: 700; cursor: pointer; color: #fff; position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+.diff-btn:hover, .diff-btn:active { transform: scale(1.04); }
+.diff-btn .label { position: relative; z-index: 1; }
+.diff-btn .info { font-size: 0.75rem; font-weight: 400; opacity: 0.85; display: block; margin-top: 2px; position: relative; z-index: 1; }
+.diff-btn.easy { background: linear-gradient(135deg, #00c9a7, #00b4d8); box-shadow: 0 4px 20px rgba(0,201,167,0.4); }
+.diff-btn.medium { background: linear-gradient(135deg, #f9a826, #ff6b6b); box-shadow: 0 4px 20px rgba(249,168,38,0.4); }
+.diff-btn.hard { background: linear-gradient(135deg, #c44dff, #6e44ff); box-shadow: 0 4px 20px rgba(196,77,255,0.4); }
+.best-score-line { font-size: 0.7rem; opacity: 0.7; margin-top: 4px; display: block; position: relative; z-index: 1; }
+
+/* ---- Game HUD ---- */
+#hud { width: 100%; max-width: 600px; display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; flex-shrink: 0; }
+#hud.hidden { display: none; }
+.hud-item { display: flex; align-items: center; gap: 6px; font-size: clamp(0.85rem, 2.5vw, 1rem); font-weight: 600; }
+.hud-item .icon { font-size: 1.2em; }
+#back-btn { background: none; border: 2px solid rgba(255,255,255,0.2); color: var(--text); border-radius: 10px; padding: 6px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+#back-btn:hover { background: rgba(255,255,255,0.1); }
+#stars-display { color: var(--gold); font-size: 1.1em; letter-spacing: 2px; }
+
+/* ---- Board ---- */
+#board-container { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; padding: 8px; overflow: hidden; }
+#board-container.hidden { display: none; }
+#board { display: grid; gap: clamp(6px, 1.5vw, 12px); perspective: 1200px; }
+.card-wrapper { position: relative; cursor: pointer; transition: transform 0.15s; }
+.card-wrapper:active { transform: scale(0.95); }
+.card-wrapper.matched { pointer-events: none; }
+.card-wrapper.locked { pointer-events: none; }
+.card-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1); }
+.card-wrapper.flipped .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back { position: absolute; inset: 0; border-radius: clamp(8px, 2vw, 14px); backface-visibility: hidden; display: flex; align-items: center; justify-content: center; }
+.card-back { background: linear-gradient(145deg, #2a2a5e, #1e1e4a); border: 2px solid rgba(255,255,255,0.08); box-shadow: 0 4px 15px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05); }
+.card-back-pattern { font-size: clamp(1.2rem, 3vw, 2rem); opacity: 0.25; }
+.card-front { transform: rotateY(180deg); background: linear-gradient(145deg, #3a3a7e, #2a2a5e); border: 2px solid rgba(255,255,255,0.12); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+.card-emoji { font-size: clamp(1.8rem, 5vw, 3rem); transition: transform 0.3s; }
+.card-wrapper.matched .card-front { border-color: var(--accent1); box-shadow: 0 0 20px rgba(255,107,157,0.4), 0 0 40px rgba(255,107,157,0.15); }
+.card-wrapper.matched .card-emoji { animation: matchPop 0.4s ease-out; }
+@keyframes matchPop { 0%{ transform: scale(1); } 50%{ transform: scale(1.3); } 100%{ transform: scale(1); } }
+
+/* Shuffle animation */
+.card-wrapper.shuffle-anim { animation: shuffleIn 0.5s ease-out both; }
+@keyframes shuffleIn {
+  0% { transform: scale(0.3) rotate(calc(var(--r) * 1deg)) translate(calc(var(--tx) * 1px), calc(var(--ty) * 1px)); opacity: 0; }
+  100% { transform: scale(1) rotate(0) translate(0,0); opacity: 1; }
+}
+
+/* ---- Win Screen ---- */
+#win-screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 200; background: rgba(10,8,30,0.92); backdrop-filter: blur(8px); transition: opacity 0.5s; }
+#win-screen.hidden { opacity: 0; pointer-events: none; }
+.win-title { font-size: clamp(2rem, 7vw, 3.5rem); font-weight: 900; background: linear-gradient(135deg, var(--gold), #ffaa00, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.3em; }
+.win-stars { font-size: clamp(2rem, 8vw, 3.5rem); margin-bottom: 0.5em; }
+.win-stats { text-align: center; margin-bottom: 1.5em; line-height: 2; font-size: clamp(1rem, 3vw, 1.2rem); }
+.win-stats span { color: var(--accent1); font-weight: 700; }
+.win-best { font-size: 0.85rem; color: var(--gold); margin-bottom: 1.5em; }
+.win-buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.win-btn { padding: 14px 28px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; color: #fff; transition: transform 0.2s; }
+.win-btn:hover { transform: scale(1.05); }
+.win-btn.replay { background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
+.win-btn.menu { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); }
+
+/* Confetti Canvas */
+#confetti-canvas { position: absolute; inset: 0; pointer-events: none; z-index: 199; }
+
+/* Responsiveness */
+@media (max-width: 400px) {
+  .diff-btn { padding: 13px 18px; font-size: 1rem; }
+  #hud { padding: 8px 10px; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- Title Screen -->
+  <div id="title-screen">
+    <div class="title-logo">Memory Match</div>
+    <div class="title-sub">Find all matching pairs!</div>
+    <div class="diff-buttons">
+      <button class="diff-btn easy" onclick="startGame('easy')">
+        <span class="label">🌿 Easy</span>
+        <span class="info">4 × 3 grid · 6 pairs</span>
+        <span class="best-score-line" id="best-easy"></span>
+      </button>
+      <button class="diff-btn medium" onclick="startGame('medium')">
+        <span class="label">🔥 Medium</span>
+        <span class="info">4 × 4 grid · 8 pairs</span>
+        <span class="best-score-line" id="best-medium"></span>
+      </button>
+      <button class="diff-btn hard" onclick="startGame('hard')">
+        <span class="label">💎 Hard</span>
+        <span class="info">6 × 4 grid · 12 pairs</span>
+        <span class="best-score-line" id="best-hard"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <button id="back-btn" onclick="goToMenu()">← Menu</button>
+    <div class="hud-item"><span class="icon">🃏</span> <span id="moves-display">0</span></div>
+    <div class="hud-item"><span class="icon">⏱</span> <span id="timer-display">0:00</span></div>
+    <div id="stars-display">⭐⭐⭐</div>
+  </div>
+
+  <!-- Board -->
+  <div id="board-container" class="hidden">
+    <div id="board"></div>
+  </div>
+
+  <!-- Win Screen -->
+  <canvas id="confetti-canvas" class="hidden"></canvas>
+  <div id="win-screen" class="hidden">
+    <div class="win-title">🎉 You Win!</div>
+    <div class="win-stars" id="win-stars-display"></div>
+    <div class="win-stats" id="win-stats"></div>
+    <div class="win-best" id="win-best"></div>
+    <div class="win-buttons">
+      <button class="win-btn replay" onclick="startGame(currentDifficulty)">Play Again</button>
+      <button class="win-btn menu" onclick="goToMenu()">Menu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== Audio Engine =====
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+function ensureAudio() { if (!audioCtx) audioCtx = new AudioCtx(); }
+
+function playTone(freq, duration, type = 'sine', vol = 0.15) {
+  ensureAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function sfxFlip() { playTone(600, 0.1, 'sine', 0.1); }
+function sfxMatch() {
+  playTone(523, 0.15, 'sine', 0.12);
+  setTimeout(() => playTone(659, 0.15, 'sine', 0.12), 80);
+  setTimeout(() => playTone(784, 0.2, 'sine', 0.12), 160);
+}
+function sfxMismatch() { playTone(200, 0.25, 'triangle', 0.1); }
+function sfxWin() {
+  const notes = [523, 587, 659, 784, 880, 1047];
+  notes.forEach((n, i) => setTimeout(() => playTone(n, 0.3, 'sine', 0.1), i * 100));
+}
+
+// ===== Emoji Sets =====
+const EMOJIS = [
+  '🐶','🐱','🐸','🦊','🐻','🐼','🐨','🦁','🐮','🐷','🐵','🐔',
+  '🦄','🐝','🐢','🦋','🐙','🦀','🐳','🦜','🍎','🍕','🍩','🍉',
+  '🎸','🚀','⚽','🎯','💎','🌈','🔮','⭐','🎪','🌻','🍄','🎃'
+];
+
+// ===== Game Config =====
+const DIFFICULTIES = {
+  easy:   { cols: 4, rows: 3, pairs: 6,  par: 10 },
+  medium: { cols: 4, rows: 4, pairs: 8,  par: 14 },
+  hard:   { cols: 6, rows: 4, pairs: 12, par: 20 }
+};
+
+// ===== Game State =====
+let currentDifficulty = 'easy';
+let cards = [];
+let flippedCards = [];
+let matchedCount = 0;
+let moves = 0;
+let timerStart = 0;
+let timerInterval = null;
+let isLocked = false;
+let totalPairs = 0;
+
+// ===== DOM =====
+const $titleScreen = document.getElementById('title-screen');
+const $hud = document.getElementById('hud');
+const $boardContainer = document.getElementById('board-container');
+const $board = document.getElementById('board');
+const $movesDisplay = document.getElementById('moves-display');
+const $timerDisplay = document.getElementById('timer-display');
+const $starsDisplay = document.getElementById('stars-display');
+const $winScreen = document.getElementById('win-screen');
+const $winStars = document.getElementById('win-stars-display');
+const $winStats = document.getElementById('win-stats');
+const $winBest = document.getElementById('win-best');
+const $confetti = document.getElementById('confetti-canvas');
+
+// ===== Best Scores =====
+function getBestScores() {
+  try { return JSON.parse(localStorage.getItem('memoryMatchBest')) || {}; } catch { return {}; }
+}
+function saveBestScore(diff, moves, time, stars) {
+  const scores = getBestScores();
+  const prev = scores[diff];
+  if (!prev || stars > prev.stars || (stars === prev.stars && moves < prev.moves)) {
+    scores[diff] = { moves, time, stars };
+    localStorage.setItem('memoryMatchBest', JSON.stringify(scores));
+    return true;
+  }
+  return false;
+}
+function updateBestDisplay() {
+  for (const diff of ['easy','medium','hard']) {
+    const el = document.getElementById(`best-${diff}`);
+    const scores = getBestScores();
+    const s = scores[diff];
+    if (s) {
+      el.textContent = `Best: ${'⭐'.repeat(s.stars)} · ${s.moves} moves · ${formatTime(s.time)}`;
+    } else {
+      el.textContent = '';
+    }
+  }
+}
+
+function formatTime(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${m}:${s.toString().padStart(2,'0')}`;
+}
+
+function getStars(moves, par) {
+  if (moves <= par) return 3;
+  if (moves <= par * 2) return 2;
+  return 1;
+}
+
+// ===== Shuffle =====
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ===== Start Game =====
+function startGame(diff) {
+  ensureAudio();
+  currentDifficulty = diff;
+  const cfg = DIFFICULTIES[diff];
+  totalPairs = cfg.pairs;
+  moves = 0;
+  matchedCount = 0;
+  flippedCards = [];
+  isLocked = false;
+
+  // Pick emojis
+  const pool = shuffle([...EMOJIS]).slice(0, cfg.pairs);
+  const deck = shuffle([...pool, ...pool]);
+
+  // Show game UI
+  $titleScreen.classList.add('hidden');
+  $winScreen.classList.add('hidden');
+  $confetti.classList.add('hidden');
+  $hud.classList.remove('hidden');
+  $boardContainer.classList.remove('hidden');
+
+  // Update HUD
+  $movesDisplay.textContent = '0';
+  $timerDisplay.textContent = '0:00';
+  $starsDisplay.textContent = '⭐⭐⭐';
+
+  // Size board
+  const maxW = Math.min(window.innerWidth - 16, 600);
+  const maxH = window.innerHeight - 80;
+  const gap = Math.min(12, window.innerWidth * 0.015);
+  const cardW = Math.floor((maxW - gap * (cfg.cols - 1)) / cfg.cols);
+  const cardH = Math.floor((maxH - gap * (cfg.rows - 1)) / cfg.rows);
+  const cardSize = Math.min(cardW, cardH, 120);
+
+  $board.style.gridTemplateColumns = `repeat(${cfg.cols}, ${cardSize}px)`;
+  $board.style.gridTemplateRows = `repeat(${cfg.rows}, ${cardSize}px)`;
+  $board.style.gap = `${gap}px`;
+  $board.innerHTML = '';
+  cards = [];
+
+  deck.forEach((emoji, i) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'card-wrapper';
+    wrapper.dataset.index = i;
+    wrapper.dataset.emoji = emoji;
+
+    // Shuffle animation vars
+    const angle = (Math.random() - 0.5) * 180;
+    const tx = (Math.random() - 0.5) * 200;
+    const ty = (Math.random() - 0.5) * 200;
+    wrapper.style.setProperty('--r', angle);
+    wrapper.style.setProperty('--tx', tx);
+    wrapper.style.setProperty('--ty', ty);
+    wrapper.style.animationDelay = `${i * 40}ms`;
+    wrapper.classList.add('shuffle-anim');
+
+    const inner = document.createElement('div');
+    inner.className = 'card-inner';
+
+    const back = document.createElement('div');
+    back.className = 'card-back';
+    back.innerHTML = '<span class="card-back-pattern">✦</span>';
+
+    const front = document.createElement('div');
+    front.className = 'card-front';
+    front.innerHTML = `<span class="card-emoji">${emoji}</span>`;
+
+    inner.appendChild(back);
+    inner.appendChild(front);
+    wrapper.appendChild(inner);
+    $board.appendChild(wrapper);
+
+    wrapper.addEventListener('click', () => onCardClick(wrapper));
+    wrapper.addEventListener('touchend', (e) => { e.preventDefault(); }, { passive: false });
+
+    cards.push(wrapper);
+  });
+
+  // Start timer
+  if (timerInterval) clearInterval(timerInterval);
+  timerStart = Date.now();
+  timerInterval = setInterval(updateTimer, 500);
+}
+
+function updateTimer() {
+  const elapsed = Math.floor((Date.now() - timerStart) / 1000);
+  $timerDisplay.textContent = formatTime(elapsed);
+}
+
+function onCardClick(wrapper) {
+  if (isLocked) return;
+  if (wrapper.classList.contains('flipped')) return;
+  if (wrapper.classList.contains('matched')) return;
+
+  sfxFlip();
+  wrapper.classList.add('flipped');
+  flippedCards.push(wrapper);
+
+  if (flippedCards.length === 2) {
+    moves++;
+    $movesDisplay.textContent = moves;
+    const par = DIFFICULTIES[currentDifficulty].par;
+    const stars = getStars(moves, par);
+    $starsDisplay.textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+
+    const [a, b] = flippedCards;
+    if (a.dataset.emoji === b.dataset.emoji) {
+      // Match!
+      sfxMatch();
+      a.classList.add('matched');
+      b.classList.add('matched');
+      matchedCount++;
+      flippedCards = [];
+
+      if (matchedCount === totalPairs) {
+        setTimeout(onWin, 500);
+      }
+    } else {
+      // Mismatch
+      isLocked = true;
+      setTimeout(() => {
+        sfxMismatch();
+        a.classList.remove('flipped');
+        b.classList.remove('flipped');
+        flippedCards = [];
+        isLocked = false;
+      }, 900);
+    }
+  }
+}
+
+function onWin() {
+  clearInterval(timerInterval);
+  const elapsed = Math.floor((Date.now() - timerStart) / 1000);
+  const par = DIFFICULTIES[currentDifficulty].par;
+  const stars = getStars(moves, par);
+
+  sfxWin();
+
+  const isNew = saveBestScore(currentDifficulty, moves, elapsed, stars);
+
+  $winStars.textContent = '⭐'.repeat(stars);
+  $winStats.innerHTML = `Moves: <span>${moves}</span><br>Time: <span>${formatTime(elapsed)}</span><br>Rating: <span>${'⭐'.repeat(stars)}</span>`;
+  $winBest.textContent = isNew ? '🏆 New Best Score!' : '';
+  $winScreen.classList.remove('hidden');
+
+  // Confetti
+  startConfetti();
+}
+
+function goToMenu() {
+  clearInterval(timerInterval);
+  $hud.classList.add('hidden');
+  $boardContainer.classList.add('hidden');
+  $winScreen.classList.add('hidden');
+  $confetti.classList.add('hidden');
+  stopConfetti();
+  $titleScreen.classList.remove('hidden');
+  updateBestDisplay();
+}
+
+// ===== Confetti =====
+let confettiAnimId = null;
+let confettiParticles = [];
+
+function startConfetti() {
+  $confetti.classList.remove('hidden');
+  const canvas = $confetti;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+  confettiParticles = [];
+
+  const colors = ['#ff6b9d','#c44dff','#6e44ff','#ffd700','#00c9a7','#ff6b6b','#00b4d8','#ff9a3c'];
+  for (let i = 0; i < 150; i++) {
+    confettiParticles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 10 + 5,
+      h: Math.random() * 6 + 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vx: (Math.random() - 0.5) * 4,
+      vy: Math.random() * 4 + 2,
+      rot: Math.random() * 360,
+      rotSpeed: (Math.random() - 0.5) * 10,
+      opacity: 1
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (const p of confettiParticles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.rotSpeed;
+      p.vy += 0.05;
+      if (p.y > canvas.height + 20) {
+        p.opacity -= 0.02;
+      }
+      if (p.opacity <= 0) continue;
+      alive = true;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.globalAlpha = Math.max(0, p.opacity);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    if (alive) {
+      confettiAnimId = requestAnimationFrame(animate);
+    } else {
+      $confetti.classList.add('hidden');
+    }
+  }
+  if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+  confettiAnimId = requestAnimationFrame(animate);
+}
+
+function stopConfetti() {
+  if (confettiAnimId) { cancelAnimationFrame(confettiAnimId); confettiAnimId = null; }
+}
+
+// ===== Keyboard =====
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') goToMenu();
+});
+
+// ===== Resize =====
+window.addEventListener('resize', () => {
+  if (!$boardContainer.classList.contains('hidden')) {
+    // Restart with same difficulty to re-layout (only if no moves made)
+    // Just resize confetti canvas
+    if (!$confetti.classList.contains('hidden')) {
+      $confetti.width = window.innerWidth;
+      $confetti.height = window.innerHeight;
+    }
+  }
+});
+
+// ===== Init =====
+updateBestDisplay();
+</script>
+</body>
+</html>
