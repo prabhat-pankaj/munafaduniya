@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Skyroll Cloud game with rolling ball">
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#74b9ff" />
+    <stop offset="1" stop-color="#0984e3" />
+  </linearGradient>
+  <rect x="0" y="0" width="1280" height="800" fill="url(#bgGrad)"/>
+  <ellipse cx="640" cy="500" rx="300" ry="120" fill="#ffffff" opacity="0.3"/>
+  <ellipse cx="400" cy="350" rx="250" ry="100" fill="#ffffff" opacity="0.2"/>
+  <ellipse cx="880" cy="300" rx="280" ry="110" fill="#ffffff" opacity="0.2"/>
+  <circle cx="640" cy="540" r="28" fill="#e17055" stroke="#fff" stroke-width="3"/>
+  <path d="M620 570 q20 30 40 0" stroke="#e17055" stroke-width="6" stroke-linecap="round"/>
+  <rect x="320" y="620" width="640" height="80" rx="40" fill="#fff" opacity="0.1"/>
+</svg>
