@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="A cheerful green blob bouncing down a candy road under a sunset sky">
+  <defs>
+    <linearGradient id="blobGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6adfb8" />
+      <stop offset="1" stop-color="#2fc9a5" />
+    </radialGradient>
+    <radialGradient id="blobCore">
+      <stop offset="0" stop-color="#7fffd4" />
+      <stop offset="1" stop-color="#2fc9a5" />
+    </radialGradient>
+    <linearGradient id="candyRoad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffecd1" />
+      <stop offset="0.5" stop-color="#ffc42e" />
+      <stop offset="1" stop-color="#ffb45c" />
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+    <filter id="softDrop">
+      <feGaussianBlur stdDeviation="8" result="blurred"/>
+      <feMerge>
+        <feMergeNode in="blurred"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <ellipse cx="640" cy="650" rx="450" ry="80" fill="#fff5e6" />
+  <ellipse cx="640" cy="250" rx="600" ry="50" fill="#ffe9d9" />
+
+  <path d="M200 400 q200 -150 400 0 q200 -150 400 0" stroke="#ffb45c" stroke-width="40" stroke-linecap="round" opacity="0.4" />
+  <path d="M220 420 q180 -100 380 10 q180 -100 380 0" stroke="#ffd166" stroke-width="30" stroke-linecap="round" opacity="0.6" />
+
+  <g filter="url(#glowSoft)">
+    <circle cx="640" cy="340" r="85" fill="url(#blobGlow)">
+      <animateTransform type="scale" values="1;1.05;1" dur="3s" repeatCount="indefinite" />
+      <animateTransform type="translate" values="0 0; -10 0; 0 0" dur="5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="640" cy="340" r="35" fill="url(#blobCore)" />
+  </g>
+
+  <circle cx="610" cy="325" r="14" fill="#fff" opacity="0.9">
+    <animate attributeName="r" values="14;16;14" dur="2s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="670" cy="325" r="14" fill="#fff" opacity="0.9">
+    <animate attributeName="r" values="14;16;14" dur="2.5s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="640" cy="355" r="8" fill="#ff6b6b" />
+
+  <ellipse cx="500" cy="500" rx="25" ry="30" fill="#6adfb8" opacity="0.8" transform="rotate(-15 500 500)" />
+  <ellipse cx="780" cy="520" rx="30" ry="35" fill="#6adfb8" opacity="0.8" transform="rotate(10 780 520)" />
+
+  <g>
+    <rect x="280" y="620" width="720" height="30" rx="20" fill="url(#candyRoad)" />
+    <rect x="290" y="625" width="700" height="20" rx="15" fill="url(#gloss)" opacity="0.7" />
+  </g>
+
+  <circle cx="380" cy="610" r="10" fill="#ff6b6b">
+    <animate attributeName="r" values="10;12;10" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="460" cy="610" r="8" fill="#ffd166" opacity="0.8">
+    <animate attributeName="r" values="8;10;8" dur="2s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="540" cy="610" r="12" fill="#06ffaa">
+    <animate attributeName="r" values="12;14;12" dur="2.2s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="620" cy="610" r="10" fill="#ff6b6b" opacity="0.9">
+    <animate attributeName="r" values="10;12;10" dur="1.6s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="700" cy="610" r="14" fill="#ff6b6b">
+    <animate attributeName="r" values="14;16;14" dur="2.4s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="780" cy="610" r="8" fill="#ffd166" opacity="0.7">
+    <animate attributeName="r" values="8;10;8" dur="1.9s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="860" cy="610" r="10" fill="#ff6b6b">
+    <animate attributeName="r" values="10;12;10" dur="2.1s" repeatCount="indefinite" />
+  </circle>
+
+  <circle cx="320" cy="420" r="6" fill="#fff" opacity="0.8" />
+  <circle cx="800" cy="420" r="6" fill="#fff" opacity="0.8" />
+
+  <g opacity="0.7">
+    <ellipse cx="300" cy="150" rx="80" ry="30" fill="#fff" transform="rotate(5 300 150)" />
+    <ellipse cx="980" cy="180" rx="70" ry="25" fill="#fff" transform="rotate(-5 980 180)" />
+  </g>
+
+  <g opacity="0.4">
+    <path d="M640 150 q50 100 100 0" stroke="#fff" stroke-width="40" stroke-linecap="round" />
+    <path d="M640 180 q40 80 80 0" stroke="#fff" stroke-width="30" stroke-linecap="round" />
+  </g>
+</svg>

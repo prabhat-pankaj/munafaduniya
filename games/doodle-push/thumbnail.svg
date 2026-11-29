@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="A cute doodle character in a colorful art studio with crayons and paint">
+  <defs>
+    <radialGradient id="doodleGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffecd1" />
+      <stop offset="0.5" stop-color="#ffd166" />
+      <stop offset="1" stop-color="#ffb45c" />
+    </radialGradient>
+    <linearGradient id="crayonGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6b6b" />
+      <stop offset="0.5" stop-color="#ffd166" />
+      <stop offset="1" stop-color="#ff8a3d" />
+    </linearGradient>
+    <linearGradient id="paintGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6adfb8" />
+      <stop offset="1" stop-color="#2fc9a5" />
+    </linearGradient>
+    <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff5e6" />
+      <stop offset="1" stop-color="#ffe9d9" />
+    </linearGradient>
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+    <filter id="paperShadow">
+      <feDropShadow dx="4" dy="6" stdDeviation="8" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="640" cy="650" rx="450" ry="60" fill="#fff5e6" />
+  <rect x="250" y="480" width="740" height="220" rx="15" fill="url(#paperGrad)" filter="url(#paperShadow)" />
+  <rect x="280" y="510" width="680" height="160" rx="12" fill="#fff" opacity="0.9" />
+
+  <g filter="url(#glowSoft)">
+    <circle cx="640" cy="340" r="95" fill="url(#doodleGlow)">
+      <animateTransform type="scale" values="1;1.08;1" dur="3s" repeatCount="indefinite" />
+      <animateTransform type="translate" values="0 0; 5 5; 0 0" dur="5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="640" cy="340" r="45" fill="#fff" opacity="0.8" />
+  </g>
+
+  <g fill="#ff6b6b">
+    <rect x="520" y="290" width="140" height="80" rx="20" />
+    <rect x="535" y="305" width="110" height="50" rx="12" />
+  </g>
+  <g fill="#ffd166">
+    <ellipse cx="380" cy="560" rx="20" ry="15" />
+    <ellipse cx="440" cy="580" rx="25" ry="18" />
+    <ellipse cx="500" cy="540" rx="22" ry="16" />
+  </g>
+  <g fill="#6adfb8">
+    <circle cx="640" cy="580" r="18" />
+    <circle cx="680" cy="560" r="14" />
+    <circle cx="720" cy="600" r="15" />
+  </g>
+  <g fill="#ff5f8e">
+    <path d="M570 610 q20 -20 40 0 q20 -20 40 0" />
+    <path d="M550 540 q15 -15 30 0" />
+  </g>
+
+  <g>
+    <path d="M300 380 L300 250 L360 250 L360 380 Z" fill="#2fc9a5" />
+    <rect x="310" y="260" width="40" height="50" rx="5" fill="#6adfb8" />
+    <circle cx="330" cy="270" r="4" fill="#fff" />
+  </g>
+
+  <g opacity="0.8">
+    <path d="M400 350 q30 -20 60 0 q30 -20 60 0" fill="none" stroke="#ff6b6b" stroke-width="8" stroke-linecap="round" />
+    <path d="M250 420 q40 -10 80 0 q40 -10 80 0" fill="none" stroke="#2fc9a5" stroke-width="6" stroke-linecap="round" />
+  </g>
+
+  <circle cx="780" cy="620" r="30" fill="#ff6b6b" opacity="0.8">
+    <animate attributeName="r" values="30;35;30" dur="2s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="520" cy="620" r="25" fill="#2fc9a5" opacity="0.7">
+    <animate attributeName="r" values="25;30;25" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="340" cy="550" r="12" fill="#ffd166" opacity="0.9">
+    <animate attributeName="cy" values="550;545;550" dur="2s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="660" cy="550" r="12" fill="#6adfb8" opacity="0.9">
+    <animate attributeName="cy" values="550;545;550" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+
+  <g opacity="0.6">
+    <rect x="280" y="530" width="60" height="30" rx="8" fill="#ff5f8e" />
+    <rect x="940" y="530" width="60" height="30" rx="8" fill="#6adfb8" />
+    <circle cx="310" cy="545" r="5" fill="#fff" />
+    <circle cx="970" cy="545" r="5" fill="#fff" />
+  </g>
+
+  <g opacity="0.4">
+    <ellipse cx="640" cy="150" rx="150" ry="40" fill="#fff" />
+    <ellipse cx="640" cy="120" rx="180" ry="30" fill="#fff" opacity="0.5" />
+  </g>
+
+  <g stroke="#ffecd1" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M620 580 q20 -10 40 0 q20 -10 40 0" />
+    <path d="M600 620 q30 -10 60 0 q30 -10 60 0" />
+  </g>
+
+  <ellipse cx="640" cy="770" rx="250" ry="30" fill="#fff" opacity="0.2" />
+</svg>
