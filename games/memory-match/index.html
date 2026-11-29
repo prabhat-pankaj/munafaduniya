@@ -334,8 +334,7 @@ function startGame(diff) {
     wrapper.appendChild(inner);
     $board.appendChild(wrapper);
 
-    wrapper.addEventListener('click', () => onCardClick(wrapper));
-    wrapper.addEventListener('touchend', (e) => { e.preventDefault(); }, { passive: false });
+    wrapper.addEventListener('pointerdown', (e) => { e.preventDefault(); onCardClick(wrapper); });
 
     cards.push(wrapper);
   });
